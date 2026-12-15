@@ -1,0 +1,738 @@
+[
+  {
+    "id": "node/3180315087",
+    "name": "Au P'tit Bar du Marché",
+    "kind": "cafe",
+    "lat": 45.566224,
+    "lng": 5.919899,
+    "terrace": null
+  },
+  {
+    "id": "node/308729262",
+    "name": "Aux Ducs",
+    "kind": "bar",
+    "lat": 45.568543,
+    "lng": 5.92163,
+    "terrace": null
+  },
+  {
+    "id": "node/1998904242",
+    "name": "B'Rock Art Café",
+    "kind": "bar",
+    "lat": 45.562978,
+    "lng": 5.924093,
+    "terrace": true,
+    "hours": "Mo-Sa 16:30-01:30"
+  },
+  {
+    "id": "node/2592578051",
+    "name": "Bar des Douanes",
+    "kind": "cafe",
+    "lat": 45.567613,
+    "lng": 5.919051,
+    "terrace": null,
+    "hours": "Tu-Fr 09:00-13:00,16:00-20:00; Sa 08:30-13:00,14:30-20:00"
+  },
+  {
+    "id": "node/1522674065",
+    "name": "Bar du Verney",
+    "kind": "bar",
+    "lat": 45.570037,
+    "lng": 5.915525,
+    "terrace": null,
+    "hours": "Mo-Fr 06:30-19:00; Sa 08:30-14:00"
+  },
+  {
+    "id": "node/302637202",
+    "name": "Bar L'Erika",
+    "kind": "cafe",
+    "lat": 45.566228,
+    "lng": 5.927435,
+    "terrace": null,
+    "address": "116 Faubourg Montmélian"
+  },
+  {
+    "id": "node/3831599269",
+    "name": "Beer O'Clock",
+    "kind": "bar",
+    "lat": 45.564271,
+    "lng": 5.921687,
+    "terrace": null,
+    "address": "44 Place Saint-Léger",
+    "hours": "\"Le panneau n'indique que les horaires de la semaine en cours\"",
+    "website": "https://www.beeroclock.fr/"
+  },
+  {
+    "id": "way/101971644",
+    "name": "Bistrot du Palais",
+    "kind": "cafe",
+    "lat": 45.567812,
+    "lng": 5.919338,
+    "terrace": null,
+    "hours": "Mo-Sa 07:30-22:00"
+  },
+  {
+    "id": "node/1254476901",
+    "name": "Bloomy",
+    "kind": "cafe",
+    "lat": 45.56468,
+    "lng": 5.923797,
+    "terrace": true,
+    "address": "41 Rue Croix-d'Or",
+    "hours": "We-Sa 10:00-17:00; Su 09:00-16:00",
+    "website": "https://www.bloomybrunch.com/"
+  },
+  {
+    "id": "node/2675400499",
+    "name": "Brasserie du Rond point",
+    "kind": "bar",
+    "lat": 45.56996,
+    "lng": 5.93464,
+    "terrace": null
+  },
+  {
+    "id": "node/3076233438",
+    "name": "Café Bar Aixois",
+    "kind": "cafe",
+    "lat": 45.56462,
+    "lng": 5.924661,
+    "terrace": null
+  },
+  {
+    "id": "node/2976952688",
+    "name": "Café de l'Horloge",
+    "kind": "cafe",
+    "lat": 45.564583,
+    "lng": 5.920826,
+    "terrace": true,
+    "hours": "Mo-Su,PH 08:00-21:00"
+  },
+  {
+    "id": "node/1191146739",
+    "name": "Café de la Paix",
+    "kind": "cafe",
+    "lat": 45.566096,
+    "lng": 5.933664,
+    "terrace": null
+  },
+  {
+    "id": "node/3848608975",
+    "name": "Café de la Poste",
+    "kind": "cafe",
+    "lat": 45.570537,
+    "lng": 5.916331,
+    "terrace": null
+  },
+  {
+    "id": "node/1191371155",
+    "name": "Café de Paris",
+    "kind": "cafe",
+    "lat": 45.566439,
+    "lng": 5.921418,
+    "terrace": null,
+    "hours": "Tu-Sa 07:00-21:00"
+  },
+  {
+    "id": "node/3180315097",
+    "name": "Café Le Grenette",
+    "kind": "cafe",
+    "lat": 45.565891,
+    "lng": 5.91663,
+    "terrace": null
+  },
+  {
+    "id": "node/14281275683",
+    "name": "Café shobu",
+    "kind": "tea",
+    "lat": 45.564532,
+    "lng": 5.923278,
+    "terrace": true,
+    "address": "77 Rue Croix-d'Or",
+    "hours": "Tu-Sa 13:00-18:30"
+  },
+  {
+    "id": "node/1522513548",
+    "name": "Cafés Folliet",
+    "kind": "cafe",
+    "lat": 45.567047,
+    "lng": 5.919298,
+    "terrace": true,
+    "hours": "Mo-Fr 08:00-19:30; Sa 07:30-19:30; Su 11:00-14:00"
+  },
+  {
+    "id": "node/4804630877",
+    "name": "Cafèt’Équitable",
+    "kind": "cafe",
+    "lat": 45.558725,
+    "lng": 5.913067,
+    "terrace": true
+  },
+  {
+    "id": "node/2597427064",
+    "name": "Charly's Pub",
+    "kind": "bar",
+    "lat": 45.563742,
+    "lng": 5.927273,
+    "terrace": null
+  },
+  {
+    "id": "node/2585270383",
+    "name": "Chez Gaston",
+    "kind": "ice_cream",
+    "lat": 45.56626,
+    "lng": 5.919801,
+    "terrace": null,
+    "hours": "Mo-Th 10:30-23:30, Fr 10:30-00:30, Sa 09:30-00:30"
+  },
+  {
+    "id": "node/2627206459",
+    "name": "Chez l'Ancien",
+    "kind": "cafe",
+    "lat": 45.5709,
+    "lng": 5.919138,
+    "terrace": null
+  },
+  {
+    "id": "node/1191146738",
+    "name": "Chez Mic'h",
+    "kind": "cafe",
+    "lat": 45.566092,
+    "lng": 5.933839,
+    "terrace": null
+  },
+  {
+    "id": "node/2598285695",
+    "name": "Columbus Café & Co",
+    "kind": "cafe",
+    "lat": 45.566859,
+    "lng": 5.920854,
+    "terrace": null,
+    "hours": "Mo-Su 07:30-19:00"
+  },
+  {
+    "id": "node/2966395359",
+    "name": "Columbus Café & Co",
+    "kind": "cafe",
+    "lat": 45.569722,
+    "lng": 5.920056,
+    "terrace": null,
+    "hours": "Mo-Sa 07:30-19:00; Su 09:00-18:00"
+  },
+  {
+    "id": "node/8735697682",
+    "name": "Coté Nature",
+    "kind": "tea",
+    "lat": 45.567237,
+    "lng": 5.919604,
+    "terrace": null
+  },
+  {
+    "id": "node/7184486889",
+    "name": "Dreams Donuts",
+    "kind": "cafe",
+    "lat": 45.564252,
+    "lng": 5.920731,
+    "terrace": null,
+    "address": "1 Place Porte Reine",
+    "hours": "Tu-Sa 10:00-19:00; Su 14:00-18:30",
+    "website": "https://boutiques.dreamsdonuts.com/chambery"
+  },
+  {
+    "id": "node/5469348199",
+    "name": "El Dorado",
+    "kind": "bar",
+    "lat": 45.563926,
+    "lng": 5.923472,
+    "terrace": null
+  },
+  {
+    "id": "node/14191833801",
+    "name": "Émilie and the cool kids",
+    "kind": "cafe",
+    "lat": 45.565594,
+    "lng": 5.919137,
+    "terrace": null,
+    "address": "Rue Juiverie",
+    "hours": "Mo-Sa 09:30-18:30; Su 10:00-18:00",
+    "website": "https://emiliescookies.com/places/emilie-and-the-cool-kids-chambery/"
+  },
+  {
+    "id": "node/4811299009",
+    "name": "French Coffee Shop",
+    "kind": "cafe",
+    "lat": 45.564233,
+    "lng": 5.921762,
+    "terrace": null,
+    "hours": "Mo-Su 09:00-19:00",
+    "website": "https://frenchcoffeeshop.com/shop/chambery"
+  },
+  {
+    "id": "node/12670563987",
+    "name": "Fringale",
+    "kind": "cafe",
+    "lat": 45.566625,
+    "lng": 5.923166,
+    "terrace": null,
+    "address": "8 Boulevard du Théâtre",
+    "hours": "Tu-Su 09:00-19:00; Fr 09:00-22:00",
+    "website": "https://fringalecafe.fr/"
+  },
+  {
+    "id": "way/189124279",
+    "name": "Green Bagel Café",
+    "kind": "cafe",
+    "lat": 45.564894,
+    "lng": 5.923476,
+    "terrace": null,
+    "hours": "Mo-Su 09:30-18:30",
+    "website": "https://greenbagelcafe.com/"
+  },
+  {
+    "id": "node/9723318754",
+    "name": "Hangover",
+    "kind": "bar",
+    "lat": 45.562975,
+    "lng": 5.924289,
+    "terrace": true,
+    "address": "153 Carré Curial"
+  },
+  {
+    "id": "node/9740620380",
+    "name": "Hector",
+    "kind": "bar",
+    "lat": 45.568304,
+    "lng": 5.919853,
+    "terrace": null,
+    "hours": "Tu 10:00-23:00, We 10:00-24:00, Th-Sa 10:00-01:00, Su 10:00-20:00"
+  },
+  {
+    "id": "node/693361358",
+    "name": "Hop hop hop",
+    "kind": "bar",
+    "lat": 45.564897,
+    "lng": 5.921791,
+    "terrace": null,
+    "hours": "Mo-Th 15:00-22:00; Fr 15:00-23:00; Sa 08:30-12:30,15:00-22:00"
+  },
+  {
+    "id": "node/3180315099",
+    "name": "Jacob Café",
+    "kind": "cafe",
+    "lat": 45.558035,
+    "lng": 5.91079,
+    "terrace": true
+  },
+  {
+    "id": "node/2598405601",
+    "name": "Kartel",
+    "kind": "bar",
+    "lat": 45.566415,
+    "lng": 5.917919,
+    "terrace": null
+  },
+  {
+    "id": "node/7639776850",
+    "name": "Kusmi Tea",
+    "kind": "tea",
+    "lat": 45.565446,
+    "lng": 5.92013,
+    "terrace": null,
+    "hours": "Mo 14:00-19:00; Tu,Fr-Sa 10:00-19:00; We-Th 10:00-13:00,14:00-19:00",
+    "website": "https://www.kusmitea.com/pages/boutiques/chambery-212-place-saint-leger"
+  },
+  {
+    "id": "node/2955690542",
+    "name": "L'actuel Bar Brasserie",
+    "kind": "bar",
+    "lat": 45.571114,
+    "lng": 5.919184,
+    "terrace": null
+  },
+  {
+    "id": "node/4455558707",
+    "name": "L’atelier MAGA",
+    "kind": "cafe",
+    "lat": 45.566365,
+    "lng": 5.928349,
+    "terrace": null,
+    "address": "181 Faubourg Montmélian",
+    "hours": "Th 12:00-21:00; Fr 11:00-19:00; Su-Mo 10:30-17:00; Sa 10:30-18:00",
+    "website": "https://lateliermaga.com"
+  },
+  {
+    "id": "node/302637193",
+    "name": "L'Atypique",
+    "kind": "bar",
+    "lat": 45.566271,
+    "lng": 5.928207,
+    "terrace": null,
+    "address": "170 Faubourg Montmélian"
+  },
+  {
+    "id": "node/2598279301",
+    "name": "La belle époque",
+    "kind": "bar",
+    "lat": 45.566766,
+    "lng": 5.921329,
+    "terrace": null,
+    "address": "2 Avenue Général de Gaulle"
+  },
+  {
+    "id": "node/2596602263",
+    "name": "La Favorite",
+    "kind": "bar",
+    "lat": 45.563679,
+    "lng": 5.90655,
+    "terrace": null
+  },
+  {
+    "id": "node/14048110472",
+    "name": "La Guilde",
+    "kind": "cafe",
+    "lat": 45.565666,
+    "lng": 5.916541,
+    "terrace": null,
+    "address": "3 Rue Sainte-Barbe",
+    "hours": "Tu, Th 16:00-24:00; We, Fr-Su 14:00-24:00",
+    "website": "https://www.laguildechambery.fr/menu"
+  },
+  {
+    "id": "node/2598405616",
+    "name": "La Main à la patte",
+    "kind": "cafe",
+    "lat": 45.566117,
+    "lng": 5.917511,
+    "terrace": false,
+    "hours": "Mo,Tu,Th,Fr 14:00-19:00; We,Sa 10:00-19:00; Su 14:00-18:00; SH off",
+    "website": "https://lamainalapatte.coffee"
+  },
+  {
+    "id": "node/3160091900",
+    "name": "La Porte Reine",
+    "kind": "cafe",
+    "lat": 45.564134,
+    "lng": 5.92,
+    "terrace": null,
+    "hours": "Mo-Sa 07:30-19:30"
+  },
+  {
+    "id": "node/1749528314",
+    "name": "La Sibérienne",
+    "kind": "tea",
+    "lat": 45.56785,
+    "lng": 5.919647,
+    "terrace": true,
+    "hours": "Mo 14:30-21:30; Tu-Sa 13:00-22:00; Su 14:30-19:00",
+    "website": "https://lasiberienne-glaces.com/contact/"
+  },
+  {
+    "id": "node/5469348196",
+    "name": "La Taverne De Midgard",
+    "kind": "bar",
+    "lat": 45.566089,
+    "lng": 5.918439,
+    "terrace": true,
+    "hours": "Mo-We 12:00-15:00,17:00-00:00; Th-We 12:00-15:00,17:00-01:00; Sa 12:00-01:00"
+  },
+  {
+    "id": "node/2912488727",
+    "name": "Le 22 bar",
+    "kind": "bar",
+    "lat": 45.562971,
+    "lng": 5.924514,
+    "terrace": true
+  },
+  {
+    "id": "node/3354839756",
+    "name": "Le 29",
+    "kind": "bar",
+    "lat": 45.56347,
+    "lng": 5.92396,
+    "terrace": true
+  },
+  {
+    "id": "node/13289454403",
+    "name": "Le Café Culture",
+    "kind": "cafe",
+    "lat": 45.565632,
+    "lng": 5.924633,
+    "terrace": null
+  },
+  {
+    "id": "node/308729261",
+    "name": "Le Cardinal",
+    "kind": "bar",
+    "lat": 45.565158,
+    "lng": 5.922348,
+    "terrace": null,
+    "hours": "Tu-Fr 11:00-01:00, Sa,Su 10:00-01:00",
+    "website": "https://ocardinalschambery.fr"
+  },
+  {
+    "id": "node/2596955173",
+    "name": "Le Caveau",
+    "kind": "bar",
+    "lat": 45.566519,
+    "lng": 5.921989,
+    "terrace": null
+  },
+  {
+    "id": "node/2954645396",
+    "name": "Le Comte Vert",
+    "kind": "bar",
+    "lat": 45.570554,
+    "lng": 5.914328,
+    "terrace": null
+  },
+  {
+    "id": "node/1251303694",
+    "name": "Le Corsaire",
+    "kind": "bar",
+    "lat": 45.568383,
+    "lng": 5.922036,
+    "terrace": true
+  },
+  {
+    "id": "node/641490773",
+    "name": "Le Flore",
+    "kind": "bar",
+    "lat": 45.56423,
+    "lng": 5.924616,
+    "terrace": null
+  },
+  {
+    "id": "node/3180278129",
+    "name": "Le Glacier des Éléphants",
+    "kind": "ice_cream",
+    "lat": 45.566465,
+    "lng": 5.922419,
+    "terrace": null,
+    "hours": "Jan-Dec: Mo-Sa 08:00-18:00"
+  },
+  {
+    "id": "node/3026642098",
+    "name": "Le Melodie Australian Pub",
+    "kind": "bar",
+    "lat": 45.563642,
+    "lng": 5.924727,
+    "terrace": true
+  },
+  {
+    "id": "node/9587247217",
+    "name": "Le Mug's",
+    "kind": "cafe",
+    "lat": 45.566288,
+    "lng": 5.922066,
+    "terrace": true,
+    "hours": "08:00-19:00",
+    "website": "https://lemugs.fr/"
+  },
+  {
+    "id": "node/14239560701",
+    "name": "Le palais des thés",
+    "kind": "tea",
+    "lat": 45.56563,
+    "lng": 5.91977,
+    "terrace": null,
+    "address": "247 Place Saint-Léger",
+    "hours": "We, Fr-Sa 10:00-19:00; Tu, Th 10:00-13:00; Mo 14:00-19:00"
+  },
+  {
+    "id": "node/692969343",
+    "name": "Le Passage",
+    "kind": "cafe",
+    "lat": 45.566041,
+    "lng": 5.922657,
+    "terrace": null,
+    "hours": "Tu-Fr 12:00-18:30; Su 15:00-18:00",
+    "website": "https://associationlepassage.fr/"
+  },
+  {
+    "id": "node/1522668318",
+    "name": "Le Refuge",
+    "kind": "bar",
+    "lat": 45.565974,
+    "lng": 5.920429,
+    "terrace": null
+  },
+  {
+    "id": "node/1254524590",
+    "name": "Le Rendez-vous",
+    "kind": "cafe",
+    "lat": 45.564124,
+    "lng": 5.92189,
+    "terrace": null,
+    "hours": "Tu-Th,Sa 08:30-18:30; Fr 08:30-23:30"
+  },
+  {
+    "id": "node/2958722148",
+    "name": "le Revanchard",
+    "kind": "bar",
+    "lat": 45.571486,
+    "lng": 5.915495,
+    "terrace": null,
+    "hours": "We-Fr 17:00-24:00; Sa-Su 14:00-24:00",
+    "website": "https://lerevanchard.fr"
+  },
+  {
+    "id": "node/4455493030",
+    "name": "Le Temple d'Angkor",
+    "kind": "bar",
+    "lat": 45.5663,
+    "lng": 5.927289,
+    "terrace": null,
+    "address": "105 Faubourg Montmélian"
+  },
+  {
+    "id": "node/2448589196",
+    "name": "Les 2 Savoie",
+    "kind": "cafe",
+    "lat": 45.571238,
+    "lng": 5.919094,
+    "terrace": null
+  },
+  {
+    "id": "node/462016884",
+    "name": "Les 400 fûts",
+    "kind": "bar",
+    "lat": 45.564012,
+    "lng": 5.922826,
+    "terrace": null,
+    "hours": "Mo-Sa 17:30-00:30",
+    "website": "https://www.arbre-a-biere.fr/"
+  },
+  {
+    "id": "node/1254524612",
+    "name": "Les Petits Mouchoirs",
+    "kind": "bar",
+    "lat": 45.563183,
+    "lng": 5.921155,
+    "terrace": null,
+    "hours": "Tu-Sa 18:30-24:00"
+  },
+  {
+    "id": "node/11918124302",
+    "name": "Mademoiselle Folie",
+    "kind": "cafe",
+    "lat": 45.565588,
+    "lng": 5.91796,
+    "terrace": true,
+    "hours": "Mo 10:00-18:00, Tu-Th 10:00-24:00, Fr,Sa 09:00-24:00, Su 09:00-18:00"
+  },
+  {
+    "id": "node/8971370778",
+    "name": "Maison B",
+    "kind": "tea",
+    "lat": 45.565611,
+    "lng": 5.9254,
+    "terrace": null
+  },
+  {
+    "id": "node/2796733481",
+    "name": "Mastroquet",
+    "kind": "cafe",
+    "lat": 45.565564,
+    "lng": 5.922023,
+    "terrace": null,
+    "hours": "Tu-Fr 15:00-01:00; Sa 10:00-01:00"
+  },
+  {
+    "id": "node/1756275760",
+    "name": "Meltdown",
+    "kind": "bar",
+    "lat": 45.563691,
+    "lng": 5.924309,
+    "terrace": null
+  },
+  {
+    "id": "node/8735697675",
+    "name": "Miss Cookies Coffee",
+    "kind": "cafe",
+    "lat": 45.56648,
+    "lng": 5.920127,
+    "terrace": null,
+    "hours": "Mo-Sa 08:00-18:30; Su 08:30-18:30"
+  },
+  {
+    "id": "node/442339881",
+    "name": "Mojito",
+    "kind": "bar",
+    "lat": 45.56297,
+    "lng": 5.924722,
+    "terrace": true
+  },
+  {
+    "id": "node/14058576814",
+    "name": "Montagnes fleuries",
+    "kind": "cafe",
+    "lat": 45.565634,
+    "lng": 5.918819,
+    "terrace": true,
+    "hours": "Mo-Su 09:00-18:30"
+  },
+  {
+    "id": "node/8971370784",
+    "name": "O'Sixela",
+    "kind": "bar",
+    "lat": 45.565831,
+    "lng": 5.925428,
+    "terrace": null,
+    "hours": "We-Sa 17:00-01:00, Mo 18:00-23:00, Tu 17:30-24:00"
+  },
+  {
+    "id": "node/14242802601",
+    "name": "Onni",
+    "kind": "cafe",
+    "lat": 45.565564,
+    "lng": 5.918542,
+    "terrace": null,
+    "hours": "Tu-Fr 10:00-17:00; Sa-Su 09:30-18:00"
+  },
+  {
+    "id": "node/13238549901",
+    "name": "Pastel Bar Patissier",
+    "kind": "bar",
+    "lat": 45.563593,
+    "lng": 5.921959,
+    "terrace": null,
+    "address": "26 Place Monge",
+    "hours": "Tu-Sa 12:00-19:00",
+    "website": "https://www.pastel-patisserie.fr/"
+  },
+  {
+    "id": "node/4455558703",
+    "name": "Tekirdagli",
+    "kind": "cafe",
+    "lat": 45.566254,
+    "lng": 5.927699,
+    "terrace": null,
+    "address": "128 Faubourg Montmélian"
+  },
+  {
+    "id": "node/3770684225",
+    "name": "The Dixon",
+    "kind": "bar",
+    "lat": 45.569298,
+    "lng": 5.919862,
+    "terrace": false,
+    "hours": "We-Sa 17:30-01:00"
+  },
+  {
+    "id": "node/2595217945",
+    "name": "Un Soupçon de Magie",
+    "kind": "tea",
+    "lat": 45.565672,
+    "lng": 5.920876,
+    "terrace": null
+  },
+  {
+    "id": "node/4455527096",
+    "name": "WAD",
+    "kind": "cafe",
+    "lat": 45.566104,
+    "lng": 5.926609,
+    "terrace": null,
+    "address": "44 Faubourg Montmélian",
+    "hours": "Mo-Sa 11:30-18:00"
+  }
+]

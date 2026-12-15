@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "places": "node scripts/fetch-places.mjs"
   },
   "dependencies": {
     "mapbox-gl": "^3.9.0",

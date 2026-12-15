@@ -1,0 +1,11 @@
+{
+  "_aide": [
+    "Corrections manuelles, appliquées par-dessus places.json (ce fichier n'est jamais écrasé par « npm run places »).",
+    "modifications : clé = id du lieu (ex. \"node/1998904242\"), valeur = champs à remplacer, ex. { \"terrace\": true } ou { \"lat\": 45.56, \"lng\": 5.92 } pour placer le point sur la terrasse.",
+    "ajouts : lieux absents d'OpenStreetMap, avec au minimum id, name, kind (cafe | bar | tea | ice_cream), lat, lng, terrace (true | false | null).",
+    "masques : liste d'ids à ne pas afficher (lieu fermé, doublon…)."
+  ],
+  "modifications": {},
+  "ajouts": [],
+  "masques": []
+}

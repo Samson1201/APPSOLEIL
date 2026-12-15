@@ -9,18 +9,55 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#0f172a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23fbbf24'/></svg>"
+    />
     <title>Soleil sur Chambéry</title>
   </head>
   <body>
     <div id="map"></div>
 
     <header class="topbar">
+      <button
+        id="places-open"
+        class="pill search-pill"
+        type="button"
+        aria-controls="places"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2" />
+          <path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span>Cafés, bars…</span>
+      </button>
       <label class="date-pill">
         <span class="sr-only">Date</span>
         <input id="date" type="date" />
       </label>
-      <button id="today" class="pill" type="button">Maintenant</button>
     </header>
+
+    <aside id="places" class="places" aria-label="Lieux">
+      <div class="places-head">
+        <div class="grabber" aria-hidden="true"></div>
+        <div class="places-title">
+          <h2>Terrasses à Chambéry</h2>
+          <button id="places-close" class="icon-btn" type="button" aria-label="Fermer la liste">✕</button>
+        </div>
+        <input
+          id="search"
+          type="search"
+          placeholder="Rechercher un lieu, une rue…"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <div id="chips" class="chips" role="group" aria-label="Filtres"></div>
+        <p id="places-count" class="muted count"></p>
+      </div>
+      <ul id="places-list" class="places-list"></ul>
+      <p class="credit">Lieux © contributeurs OpenStreetMap</p>
+    </aside>
 
     <section class="panel" aria-label="Heure">
       <div class="panel-head">
@@ -33,7 +70,13 @@
       </div>
       <div class="slider-row">
         <button id="play" class="play" type="button" aria-label="Lecture">▶</button>
-        <input id="slider" type="range" min="0" max="1000" step="1" value="500" />
+        <input id="slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Heure" />
+        <button id="today" class="now-btn" type="button" aria-label="Revenir à maintenant" title="Maintenant">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
     </section>
 

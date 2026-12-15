@@ -2,6 +2,7 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import SunCalc from 'suncalc';
 import './style.css';
+import { initPlaces } from './places-ui.js';
 
 // Vieille ville de Chambéry (Fontaine des Éléphants)
 const PLACE = { lng: 5.9213, lat: 45.5658 };
@@ -192,6 +193,7 @@ els.play.addEventListener('click', () => (playing ? stop() : play()));
 
 // ---------- Carte ----------
 goToNow();
+initPlaces(map);
 
 map.on('style.load', () => {
   map.addSource('mapbox-dem', {
