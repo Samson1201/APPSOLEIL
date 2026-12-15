@@ -3,8 +3,8 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import SunCalc from 'suncalc';
 import './style.css';
 
-// Vieille ville d'Annecy (Palais de l'Isle)
-const ANNECY = { lng: 6.1258, lat: 45.8987 };
+// Vieille ville de Chambéry (Fontaine des Éléphants)
+const PLACE = { lng: 5.9213, lat: 45.5658 };
 const TZ = 'Europe/Paris';
 const DEG = 180 / Math.PI;
 
@@ -40,7 +40,7 @@ const map = new mapboxgl.Map({
       showPointOfInterestLabels: false,
     },
   },
-  center: [ANNECY.lng, ANNECY.lat],
+  center: [PLACE.lng, PLACE.lat],
   zoom: 16.6,
   pitch: 60,
   bearing: -25,
@@ -72,7 +72,7 @@ function sliderDate() {
 /** Recalcule lever/coucher pour la date choisie et règle la plage du slider. */
 function updateDay(keepRatio = true) {
   const ratio = keepRatio ? Number(els.slider.value) / Number(els.slider.max || 1) : null;
-  const times = SunCalc.getTimes(selectedDay(), ANNECY.lat, ANNECY.lng);
+  const times = SunCalc.getTimes(selectedDay(), PLACE.lat, PLACE.lng);
   sunrise = times.sunrise;
   sunset = times.sunset;
   const minutes = Math.round((sunset - sunrise) / 60_000);
@@ -93,7 +93,7 @@ const rgb = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 
 function applySun() {
   const date = sliderDate();
-  const pos = SunCalc.getPosition(date, ANNECY.lat, ANNECY.lng);
+  const pos = SunCalc.getPosition(date, PLACE.lat, PLACE.lng);
 
   // SunCalc : azimut depuis le sud, sens horaire (vers l'ouest), en radians.
   // Mapbox : azimut depuis le nord, sens horaire, en degrés.
