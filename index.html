@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Soleil sur Annecy</title>
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <header class="topbar">
+      <label class="date-pill">
+        <span class="sr-only">Date</span>
+        <input id="date" type="date" />
+      </label>
+      <button id="today" class="pill" type="button">Maintenant</button>
+    </header>
+
+    <section class="panel" aria-label="Heure">
+      <div class="panel-head">
+        <span id="sunrise" class="muted">--:--</span>
+        <div class="now">
+          <strong id="time">--:--</strong>
+          <span id="sun-info" class="muted"></span>
+        </div>
+        <span id="sunset" class="muted">--:--</span>
+      </div>
+      <div class="slider-row">
+        <button id="play" class="play" type="button" aria-label="Lecture">▶</button>
+        <input id="slider" type="range" min="0" max="1000" step="1" value="500" />
+      </div>
+    </section>
+
+    <div id="error" class="error" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

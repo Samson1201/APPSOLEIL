@@ -1,0 +1,212 @@
+import mapboxgl from 'mapbox-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
+import SunCalc from 'suncalc';
+import './style.css';
+
+// Vieille ville d'Annecy (Palais de l'Isle)
+const ANNECY = { lng: 6.1258, lat: 45.8987 };
+const TZ = 'Europe/Paris';
+const DEG = 180 / Math.PI;
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  date: $('date'),
+  today: $('today'),
+  slider: $('slider'),
+  play: $('play'),
+  time: $('time'),
+  sunInfo: $('sun-info'),
+  sunrise: $('sunrise'),
+  sunset: $('sunset'),
+  error: $('error'),
+};
+
+// Le token vient uniquement du fichier .env (VITE_MAPBOX_TOKEN)
+const token = import.meta.env.VITE_MAPBOX_TOKEN;
+if (!token) {
+  els.error.textContent =
+    'Token Mapbox manquant : ajoutez VITE_MAPBOX_TOKEN dans le fichier .env puis relancez « npm run dev ».';
+  els.error.hidden = false;
+  throw new Error('VITE_MAPBOX_TOKEN manquant');
+}
+mapboxgl.accessToken = token;
+
+const map = new mapboxgl.Map({
+  container: 'map',
+  style: 'mapbox://styles/mapbox/standard',
+  config: {
+    basemap: {
+      show3dObjects: true,
+      showPointOfInterestLabels: false,
+    },
+  },
+  center: [ANNECY.lng, ANNECY.lat],
+  zoom: 16.6,
+  pitch: 60,
+  bearing: -25,
+  maxPitch: 85,
+  antialias: true,
+});
+
+// ---------- Temps ----------
+let sunrise; // Date
+let sunset; // Date
+
+const fmtTime = (d) =>
+  d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+
+const toInputDate = (d) => {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
+function selectedDay() {
+  const [y, m, d] = els.date.value.split('-').map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0);
+}
+
+function sliderDate() {
+  return new Date(sunrise.getTime() + Number(els.slider.value) * 60_000);
+}
+
+/** Recalcule lever/coucher pour la date choisie et règle la plage du slider. */
+function updateDay(keepRatio = true) {
+  const ratio = keepRatio ? Number(els.slider.value) / Number(els.slider.max || 1) : null;
+  const times = SunCalc.getTimes(selectedDay(), ANNECY.lat, ANNECY.lng);
+  sunrise = times.sunrise;
+  sunset = times.sunset;
+  const minutes = Math.round((sunset - sunrise) / 60_000);
+  els.slider.max = String(minutes);
+  if (ratio !== null) els.slider.value = String(Math.round(ratio * minutes));
+  els.sunrise.textContent = `☀︎↑ ${fmtTime(sunrise)}`;
+  els.sunset.textContent = `${fmtTime(sunset)} ☀︎↓`;
+}
+
+function setSliderTo(date) {
+  const min = Math.round((date - sunrise) / 60_000);
+  els.slider.value = String(Math.max(0, Math.min(Number(els.slider.max), min)));
+}
+
+// ---------- Lumière ----------
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const rgb = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+
+function applySun() {
+  const date = sliderDate();
+  const pos = SunCalc.getPosition(date, ANNECY.lat, ANNECY.lng);
+
+  // SunCalc : azimut depuis le sud, sens horaire (vers l'ouest), en radians.
+  // Mapbox : azimut depuis le nord, sens horaire, en degrés.
+  const azimuth = (pos.azimuth * DEG + 180 + 360) % 360;
+  const altitude = pos.altitude * DEG;
+  // Mapbox : angle polaire, 0° = zénith, 90° = horizon.
+  const polar = Math.min(89, Math.max(0, 90 - altitude));
+
+  // 0 au ras de l'horizon → 1 quand le soleil est haut (~35°)
+  const h = Math.min(1, Math.max(0, altitude / 35));
+  const sunColor = mix([255, 150, 80], [255, 250, 240], h);
+  const ambientColor = mix([255, 205, 170], [220, 232, 255], h);
+
+  map.setLights([
+    {
+      id: 'ambient',
+      type: 'ambient',
+      properties: {
+        color: rgb(ambientColor),
+        intensity: 0.35 + 0.25 * h,
+      },
+    },
+    {
+      id: 'sun',
+      type: 'directional',
+      properties: {
+        direction: [azimuth, polar],
+        color: rgb(sunColor),
+        intensity: 0.45 + 0.4 * h,
+        'cast-shadows': true,
+        'shadow-intensity': 1,
+      },
+    },
+  ]);
+
+  els.time.textContent = fmtTime(date);
+  els.sunInfo.textContent = `élév. ${Math.max(0, altitude).toFixed(0)}° · azim. ${azimuth.toFixed(0)}°`;
+}
+
+// ---------- Lecture automatique ----------
+let playing = false;
+let rafId = 0;
+
+function step() {
+  const next = Number(els.slider.value) + 2; // 2 min par image
+  if (next > Number(els.slider.max)) {
+    stop();
+    return;
+  }
+  els.slider.value = String(next);
+  applySun();
+  rafId = requestAnimationFrame(step);
+}
+
+function play() {
+  if (Number(els.slider.value) >= Number(els.slider.max)) els.slider.value = '0';
+  playing = true;
+  els.play.textContent = '❚❚';
+  els.play.setAttribute('aria-label', 'Pause');
+  rafId = requestAnimationFrame(step);
+}
+
+function stop() {
+  playing = false;
+  cancelAnimationFrame(rafId);
+  els.play.textContent = '▶';
+  els.play.setAttribute('aria-label', 'Lecture');
+}
+
+// ---------- Événements ----------
+function goToNow() {
+  const now = new Date();
+  els.date.value = toInputDate(now);
+  updateDay(false);
+  setSliderTo(now);
+}
+
+els.slider.addEventListener('input', () => {
+  if (playing) stop();
+  applySun();
+});
+
+els.date.addEventListener('change', () => {
+  if (!els.date.value) return;
+  updateDay(true);
+  applySun();
+});
+
+els.today.addEventListener('click', () => {
+  stop();
+  goToNow();
+  applySun();
+});
+
+els.play.addEventListener('click', () => (playing ? stop() : play()));
+
+// ---------- Carte ----------
+goToNow();
+
+map.on('style.load', () => {
+  map.addSource('mapbox-dem', {
+    type: 'raster-dem',
+    url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+    tileSize: 512,
+    maxzoom: 14,
+  });
+  map.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
+  applySun();
+});
+
+map.on('error', (e) => {
+  if (e?.error?.status === 401) {
+    els.error.textContent = 'Token Mapbox invalide (401). Vérifiez VITE_MAPBOX_TOKEN dans .env.';
+    els.error.hidden = false;
+  }
+});
