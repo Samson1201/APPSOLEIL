@@ -2,24 +2,14 @@ import mapboxgl from 'mapbox-gl';
 import { KINDS, loadPlaces, normalize } from './places.js';
 import { loadSunModel } from './sun.js';
 import { DRINKS, recommend, bestMoment } from './recommend.js';
+import { $, el, setText } from './ui.js';
 
 const DESKTOP = window.matchMedia('(min-width: 820px)');
 const SIDEBAR_WIDTH = 372; // largeur de la barre latérale + marge (cf. style.css)
 const TZ = 'Europe/Paris';
 const MIN = 60_000;
 
-const $ = (id) => document.getElementById(id);
 
-/** Crée un élément DOM : el('div', { className: 'x' }, enfant1, 'texte'…) */
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  for (const c of children) if (c != null && c !== false) node.append(c);
-  return node;
-}
-
-const setText = (node, text) => {
-  if (node.textContent !== text) node.textContent = text;
-};
 
 const fmt = (d) => d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
 
@@ -44,7 +34,7 @@ const STATUS = {
  * Liste des lieux + marqueurs + ensoleillement.
  * Renvoie { setDay(lever, coucher), setTime(date), horizonAt(azimut) }.
  */
-export function initPlaces(map, { onReady, onPickTime } = {}) {
+export function initPlaces(map, { onReady, onPickTime, popupExtra, onTab } = {}) {
   const places = loadPlaces();
   const ui = {
     sheet: $('places'),
@@ -54,6 +44,8 @@ export function initPlaces(map, { onReady, onPickTime } = {}) {
     chips: $('chips'),
     count: $('places-count'),
     list: $('places-list'),
+    tabPlans: $('tab-plans'),
+    viewPlans: $('view-plans'),
     tabFind: $('tab-find'),
     tabList: $('tab-list'),
     viewFind: $('view-find'),
@@ -259,7 +251,8 @@ export function initPlaces(map, { onReady, onPickTime } = {}) {
       p.address && el('span', { className: 'pop-muted', textContent: p.address }),
       p.hours && el('span', { className: 'pop-muted', textContent: `Horaires : ${frenchHours(p.hours)}` }),
       url && el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Site web ↗' }),
-      spot?.moved && el('span', { className: 'pop-note', textContent: 'Emplacement de la terrasse estimé' })
+      spot?.moved && el('span', { className: 'pop-note', textContent: 'Emplacement de la terrasse estimé' }),
+      popupExtra?.(p)
     );
   }
 
@@ -336,23 +329,27 @@ export function initPlaces(map, { onReady, onPickTime } = {}) {
   applyLayout();
 
   // ---------- Onglets ----------
+  const TABS = {
+    plans: [ui.tabPlans, ui.viewPlans],
+    find: [ui.tabFind, ui.viewFind],
+    list: [ui.tabList, ui.viewList],
+  };
   function setTab(tab) {
     state.tab = tab;
-    const find = tab === 'find';
-    ui.viewFind.hidden = !find;
-    ui.viewList.hidden = find;
-    ui.tabFind.classList.toggle('is-on', find);
-    ui.tabList.classList.toggle('is-on', !find);
-    ui.tabFind.setAttribute('aria-selected', String(find));
-    ui.tabList.setAttribute('aria-selected', String(!find));
+    for (const [key, [btn, view]] of Object.entries(TABS)) {
+      const on = key === tab;
+      view.hidden = !on;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-selected', String(on));
+    }
     showRanks();
+    onTab?.(tab);
   }
-  ui.tabFind.addEventListener('click', () => setTab('find'));
-  ui.tabList.addEventListener('click', () => setTab('list'));
+  for (const [key, [btn]] of Object.entries(TABS)) btn.addEventListener('click', () => setTab(key));
 
   // ---------- « Me proposer » ----------
   const DRINK_KEY = 'terrasses.drink';
-  state.tab = 'find';
+  state.tab = 'plans';
   state.drink = DRINKS.find((d) => d.key === localStorage.getItem(DRINK_KEY)) ?? DRINKS[0];
   let picks = []; // résultats affichés
 
@@ -558,5 +555,21 @@ export function initPlaces(map, { onReady, onPickTime } = {}) {
       render();
     },
     horizonAt: (az) => (model ? model.horizonAt(az) : null),
+    places,
+    /** Ouvre le panneau sur un onglet : 'plans' | 'find' | 'list'. */
+    openPanel(tab) {
+      if (tab) setTab(tab);
+      openSheet();
+    },
+    /** Montre un lieu sur la carte (et sa fiche). */
+    showPlace(id) {
+      const p = places.find((x) => x.id === id);
+      if (p) select(p);
+    },
+    /** Met à jour la fiche ouverte (ex. nombre de bons plans). */
+    refreshPopup() {
+      const p = state.popupId && places.find((x) => x.id === state.popupId);
+      if (p) popup.setDOMContent(popupContent(p));
+    },
   };
 }

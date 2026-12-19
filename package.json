@@ -11,6 +11,7 @@
     "sun-data": "node scripts/fetch-sun-data.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "mapbox-gl": "^3.9.0",
     "suncalc": "^1.9.0"
   },

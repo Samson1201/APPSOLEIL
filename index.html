@@ -13,7 +13,7 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23fbbf24'/></svg>"
     />
-    <title>Soleil sur Chambéry</title>
+    <title>Bons plans étudiants · Chambéry</title>
   </head>
   <body>
     <div id="map"></div>
@@ -35,32 +35,48 @@
             stroke-linecap="round"
           />
         </svg>
-        <span>Boire au soleil</span>
+        <span>Bons plans</span>
       </button>
       <label class="date-pill">
         <span class="sr-only">Date</span>
         <input id="date" type="date" />
       </label>
+      <button id="profile-btn" class="profile-btn" type="button" aria-label="Se connecter"></button>
     </header>
 
-    <aside id="places" class="places" aria-label="Terrasses">
+    <aside id="places" class="places" aria-label="Bons plans">
       <div class="places-head">
         <div class="grabber" aria-hidden="true"></div>
         <div class="places-title">
-          <h2>Terrasses à Chambéry</h2>
+          <h2 id="panel-title">Bons plans · Chambéry</h2>
           <button id="places-close" class="icon-btn" type="button" aria-label="Fermer le panneau">✕</button>
         </div>
         <div class="tabs" role="tablist">
-          <button id="tab-find" class="tab is-on" type="button" role="tab" aria-selected="true" aria-controls="view-find">
-            ☀︎ Me proposer
+          <button id="tab-plans" class="tab is-on" type="button" role="tab" aria-selected="true" aria-controls="view-plans">
+            Bons plans
+          </button>
+          <button id="tab-find" class="tab" type="button" role="tab" aria-selected="false" aria-controls="view-find">
+            ☀︎ Au soleil
           </button>
           <button id="tab-list" class="tab" type="button" role="tab" aria-selected="false" aria-controls="view-list">
-            Tous les lieux
+            Lieux
           </button>
         </div>
       </div>
 
-      <section id="view-find" class="view view-find" role="tabpanel" aria-labelledby="tab-find">
+      <section id="view-plans" class="view view-plans" role="tabpanel" aria-labelledby="tab-plans">
+        <div class="plans-head">
+          <div class="seg" role="group" aria-label="Trier">
+            <button type="button" class="seg-btn is-on" data-sort="top">🔥 Top</button>
+            <button type="button" class="seg-btn" data-sort="new">Récents</button>
+          </div>
+          <button id="plan-add" class="cta cta-small" type="button">＋ Partager</button>
+        </div>
+        <div id="plans-filter" class="filter-chip" hidden></div>
+        <ul id="plans-list" class="plans-list"></ul>
+      </section>
+
+      <section id="view-find" class="view view-find" role="tabpanel" aria-labelledby="tab-find" hidden>
         <p class="field-label">Envie de…</p>
         <div id="drinks" class="drinks" role="radiogroup" aria-label="Boisson"></div>
         <p class="field-label">Quand ? <span id="find-day" class="field-hint"></span></p>

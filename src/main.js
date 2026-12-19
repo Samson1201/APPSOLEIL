@@ -3,6 +3,10 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import SunCalc from 'suncalc';
 import './style.css';
 import { initPlaces } from './places-ui.js';
+import { initPlans } from './plans-ui.js';
+import { initAccount } from './account-ui.js';
+import { session } from './session.js';
+import { el } from './ui.js';
 
 // Vieille ville de Chambéry (Fontaine des Éléphants)
 const PLACE = { lng: 5.9213, lat: 45.5658 };
@@ -204,6 +208,7 @@ els.play.addEventListener('click', () => (playing ? stop() : play()));
 
 // ---------- Carte ----------
 goToNow();
+let plans = null; // onglet « Bons plans »
 places = initPlaces(map, {
   onReady: applySun,
   // clic sur une proposition : le slider se cale sur le premier moment au soleil
@@ -212,7 +217,45 @@ places = initPlaces(map, {
     setSliderTo(date);
     applySun();
   },
+  // dans la fiche d'un lieu : ses bons plans
+  popupExtra: (p) => {
+    if (!plans) return null;
+    const n = plans.countFor(p.id);
+    const btn = el('button', {
+      type: 'button',
+      className: 'pop-plans',
+      textContent: n ? `🎓 Voir ${n} bon${n > 1 ? 's' : ''} plan${n > 1 ? 's' : ''}` : '＋ Partager un bon plan ici',
+    });
+    btn.addEventListener('click', () => (n ? plans.showForPlace(p.id) : plans.openAdd(p.id)));
+    return btn;
+  },
+  onTab: (tab) => tab === 'plans' && plans?.refreshIfStale(),
 });
+
+// ---------- Comptes et bons plans ----------
+const account = initAccount({ onShowMyPlans: () => plans.showMine() });
+plans = initPlans({
+  places: places.places,
+  showPlace: (id) => places.showPlace(id),
+  openAuth: account.openAuth,
+  openPanel: () => places.openPanel('plans'),
+});
+plans.onChange(() => places.refreshPopup());
+
+function applyCity(reason) {
+  const city = session.city;
+  document.getElementById('panel-title').textContent = `Bons plans · ${city.name}`;
+  document.title = `Bons plans étudiants · ${city.name}`;
+  // la carte suit la ville préférée (seulement si elle change)
+  if (reason !== 'init' && reason !== 'logout') {
+    const c = map.getCenter();
+    const far = Math.hypot(c.lng - city.lng, c.lat - city.lat) > 0.05;
+    if (far) map.flyTo({ center: [city.lng, city.lat], zoom: city.zoom, pitch: 60, essential: true });
+  }
+}
+session.subscribe(applyCity);
+applyCity('init');
+session.init();
 places.setDay(sunrise, sunset);
 applySun();
 
