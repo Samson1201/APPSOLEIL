@@ -13,7 +13,10 @@
     "kind": "bar",
     "lat": 45.568543,
     "lng": 5.92163,
-    "terrace": null
+    "terrace": null,
+    "hints": [
+      "beer"
+    ]
   },
   {
     "id": "node/1998904242",
@@ -80,6 +83,9 @@
     "terrace": true,
     "address": "41 Rue Croix-d'Or",
     "hours": "We-Sa 10:00-17:00; Su 09:00-16:00",
+    "hints": [
+      "coffee_shop"
+    ],
     "website": "https://www.bloomybrunch.com/"
   },
   {
@@ -105,7 +111,10 @@
     "lat": 45.564583,
     "lng": 5.920826,
     "terrace": true,
-    "hours": "Mo-Su,PH 08:00-21:00"
+    "hours": "Mo-Su,PH 08:00-21:00",
+    "hints": [
+      "french"
+    ]
   },
   {
     "id": "node/1191146739",
@@ -148,7 +157,13 @@
     "lng": 5.923278,
     "terrace": true,
     "address": "77 Rue Croix-d'Or",
-    "hours": "Tu-Sa 13:00-18:30"
+    "hours": "Tu-Sa 13:00-18:30",
+    "hints": [
+      "tea",
+      "bubble_tea",
+      "pancake",
+      "pastry"
+    ]
   },
   {
     "id": "node/1522513548",
@@ -157,7 +172,10 @@
     "lat": 45.567047,
     "lng": 5.919298,
     "terrace": true,
-    "hours": "Mo-Fr 08:00-19:30; Sa 07:30-19:30; Su 11:00-14:00"
+    "hours": "Mo-Fr 08:00-19:30; Sa 07:30-19:30; Su 11:00-14:00",
+    "hints": [
+      "coffee_shop"
+    ]
   },
   {
     "id": "node/4804630877",
@@ -190,7 +208,10 @@
     "kind": "cafe",
     "lat": 45.5709,
     "lng": 5.919138,
-    "terrace": null
+    "terrace": null,
+    "hints": [
+      "burger"
+    ]
   },
   {
     "id": "node/1191146738",
@@ -207,7 +228,10 @@
     "lat": 45.566859,
     "lng": 5.920854,
     "terrace": null,
-    "hours": "Mo-Su 07:30-19:00"
+    "hours": "Mo-Su 07:30-19:00",
+    "hints": [
+      "coffee_shop"
+    ]
   },
   {
     "id": "node/2966395359",
@@ -216,7 +240,10 @@
     "lat": 45.569722,
     "lng": 5.920056,
     "terrace": null,
-    "hours": "Mo-Sa 07:30-19:00; Su 09:00-18:00"
+    "hours": "Mo-Sa 07:30-19:00; Su 09:00-18:00",
+    "hints": [
+      "coffee_shop"
+    ]
   },
   {
     "id": "node/8735697682",
@@ -235,6 +262,12 @@
     "terrace": null,
     "address": "1 Place Porte Reine",
     "hours": "Tu-Sa 10:00-19:00; Su 14:00-18:30",
+    "hints": [
+      "donut",
+      "bubble_tea",
+      "cookie",
+      "smoothie"
+    ],
     "website": "https://boutiques.dreamsdonuts.com/chambery"
   },
   {
@@ -254,6 +287,10 @@
     "terrace": null,
     "address": "Rue Juiverie",
     "hours": "Mo-Sa 09:30-18:30; Su 10:00-18:00",
+    "hints": [
+      "cake",
+      "coffee_shop"
+    ],
     "website": "https://emiliescookies.com/places/emilie-and-the-cool-kids-chambery/"
   },
   {
@@ -264,6 +301,14 @@
     "lng": 5.921762,
     "terrace": null,
     "hours": "Mo-Su 09:00-19:00",
+    "hints": [
+      "coffee_shop",
+      "bubble_tea",
+      "chocolate",
+      "juice",
+      "tea",
+      "cake"
+    ],
     "website": "https://frenchcoffeeshop.com/shop/chambery"
   },
   {
@@ -285,6 +330,13 @@
     "lng": 5.923476,
     "terrace": null,
     "hours": "Mo-Su 09:30-18:30",
+    "hints": [
+      "coffee_shop",
+      "bagel",
+      "bubble_tea",
+      "brunch",
+      "9h-30_18h30_tous_les_jours"
+    ],
     "website": "https://greenbagelcafe.com/"
   },
   {
@@ -346,7 +398,10 @@
     "kind": "bar",
     "lat": 45.571114,
     "lng": 5.919184,
-    "terrace": null
+    "terrace": null,
+    "hints": [
+      "pizza"
+    ]
   },
   {
     "id": "node/4455558707",
@@ -423,6 +478,10 @@
     "lng": 5.919647,
     "terrace": true,
     "hours": "Mo 14:30-21:30; Tu-Sa 13:00-22:00; Su 14:30-19:00",
+    "hints": [
+      "tea",
+      "ice_cream"
+    ],
     "website": "https://lasiberienne-glaces.com/contact/"
   },
   {
@@ -432,7 +491,10 @@
     "lat": 45.566089,
     "lng": 5.918439,
     "terrace": true,
-    "hours": "Mo-We 12:00-15:00,17:00-00:00; Th-We 12:00-15:00,17:00-01:00; Sa 12:00-01:00"
+    "hours": "Mo-We 12:00-15:00,17:00-00:00; Th-We 12:00-15:00,17:00-01:00; Sa 12:00-01:00",
+    "hints": [
+      "beer"
+    ]
   },
   {
     "id": "node/2912488727",
@@ -466,6 +528,9 @@
     "lng": 5.922348,
     "terrace": null,
     "hours": "Tu-Fr 11:00-01:00, Sa,Su 10:00-01:00",
+    "hints": [
+      "beer"
+    ],
     "website": "https://ocardinalschambery.fr"
   },
   {
@@ -490,7 +555,10 @@
     "kind": "bar",
     "lat": 45.568383,
     "lng": 5.922036,
-    "terrace": true
+    "terrace": true,
+    "hints": [
+      "beer"
+    ]
   },
   {
     "id": "node/641490773",
@@ -599,6 +667,9 @@
     "lng": 5.922826,
     "terrace": null,
     "hours": "Mo-Sa 17:30-00:30",
+    "hints": [
+      "beer"
+    ],
     "website": "https://www.arbre-a-biere.fr/"
   },
   {
@@ -625,7 +696,10 @@
     "kind": "tea",
     "lat": 45.565611,
     "lng": 5.9254,
-    "terrace": null
+    "terrace": null,
+    "hints": [
+      "tea"
+    ]
   },
   {
     "id": "node/2796733481",
@@ -686,7 +760,13 @@
     "lat": 45.565564,
     "lng": 5.918542,
     "terrace": null,
-    "hours": "Tu-Fr 10:00-17:00; Sa-Su 09:30-18:00"
+    "hours": "Tu-Fr 10:00-17:00; Sa-Su 09:30-18:00",
+    "hints": [
+      "breakfast",
+      "coffee_shop",
+      "sandwich",
+      "tapas"
+    ]
   },
   {
     "id": "node/13238549901",
@@ -697,6 +777,14 @@
     "terrace": null,
     "address": "26 Place Monge",
     "hours": "Tu-Sa 12:00-19:00",
+    "hints": [
+      "cake",
+      "coffee_shop",
+      "donut",
+      "ice_cream",
+      "pancake",
+      "tea"
+    ],
     "website": "https://www.pastel-patisserie.fr/"
   },
   {
@@ -715,7 +803,10 @@
     "lat": 45.569298,
     "lng": 5.919862,
     "terrace": false,
-    "hours": "We-Sa 17:30-01:00"
+    "hours": "We-Sa 17:30-01:00",
+    "hints": [
+      "beer"
+    ]
   },
   {
     "id": "node/2595217945",
@@ -723,7 +814,10 @@
     "kind": "tea",
     "lat": 45.565672,
     "lng": 5.920876,
-    "terrace": null
+    "terrace": null,
+    "hints": [
+      "tea"
+    ]
   },
   {
     "id": "node/4455527096",

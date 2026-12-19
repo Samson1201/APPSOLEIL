@@ -460,6 +460,31 @@ input[type='range']::-moz-range-thumb {
   color: var(--accent);
 }
 
+.badge-shade {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.badge.is-empty {
+  display: none;
+}
+
+.place-sun {
+  color: #94a3b8;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place-sun:empty {
+  display: none;
+}
+
+.place-sun.is-sun {
+  color: var(--accent);
+}
+
 .empty {
   padding: 24px 16px;
   color: var(--muted);
@@ -496,8 +521,16 @@ input[type='range']::-moz-range-thumb {
   transition: transform 0.2s;
 }
 
-.marker.has-terrace::after {
+.marker.is-sun::after {
   border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px rgba(251, 191, 36, 0.45),
+    0 0 14px 4px rgba(251, 191, 36, 0.55);
+}
+
+.marker.is-shade::after {
+  border-color: #cbd5e1;
+  filter: saturate(0.35) brightness(0.85);
 }
 
 .marker.is-active {
@@ -542,6 +575,22 @@ input[type='range']::-moz-range-thumb {
   font-size: 13px;
 }
 
+.pop-sun {
+  font-weight: 600;
+  color: #334155;
+}
+
+.pop-sun.is-sun {
+  color: #b45309;
+}
+
+.pop-note {
+  margin-top: 2px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-style: italic;
+}
+
 .pop a {
   color: #b45309;
   font-weight: 600;
@@ -583,4 +632,248 @@ input[type='range']::-moz-range-thumb {
   .mapboxgl-ctrl-bottom-left {
     left: 360px;
   }
+}
+
+/* =========================================================
+   Onglets + « Me proposer »
+   ========================================================= */
+.sun-icon {
+  color: var(--accent);
+  flex: none;
+}
+
+.search-pill {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tab {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.is-on {
+  background: var(--text);
+  color: #0f172a;
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.view-list .list-head {
+  padding: 0 16px 4px;
+}
+
+.view-find {
+  padding: 4px 16px calc(var(--safe-bottom) + 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.field-label {
+  margin: 12px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field-hint {
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.drinks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.drink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.drink:active {
+  transform: scale(0.96);
+}
+
+.drink.is-on {
+  border-color: var(--accent);
+  background: rgba(251, 191, 36, 0.16);
+}
+
+.drink-emoji {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.drink-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.time-row {
+  display: flex;
+  gap: 10px;
+}
+
+.time-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+.time-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px; /* ≥16px : pas de zoom auto sur iOS */
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  outline: none;
+}
+
+.find-summary {
+  margin: 16px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.result:active {
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.result-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.result-sun {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* frise du créneau : en jaune, les moments au soleil */
+.sunbar {
+  position: relative;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.sunbar-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent);
+}
+
+/* numéro des propositions sur les marqueurs */
+.marker[data-rank]::before {
+  content: attr(data-rank);
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: var(--accent);
+  font: 700 12px/20px -apple-system, system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.marker[data-rank] {
+  z-index: 1;
 }

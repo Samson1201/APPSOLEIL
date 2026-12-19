@@ -26,11 +26,16 @@
         aria-controls="places"
         aria-expanded="false"
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2" />
-          <path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="sun-icon">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+          <path
+            d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
         </svg>
-        <span>Cafés, bars…</span>
+        <span>Boire au soleil</span>
       </button>
       <label class="date-pill">
         <span class="sr-only">Date</span>
@@ -38,25 +43,56 @@
       </label>
     </header>
 
-    <aside id="places" class="places" aria-label="Lieux">
+    <aside id="places" class="places" aria-label="Terrasses">
       <div class="places-head">
         <div class="grabber" aria-hidden="true"></div>
         <div class="places-title">
           <h2>Terrasses à Chambéry</h2>
-          <button id="places-close" class="icon-btn" type="button" aria-label="Fermer la liste">✕</button>
+          <button id="places-close" class="icon-btn" type="button" aria-label="Fermer le panneau">✕</button>
         </div>
-        <input
-          id="search"
-          type="search"
-          placeholder="Rechercher un lieu, une rue…"
-          autocomplete="off"
-          enterkeyhint="search"
-        />
-        <div id="chips" class="chips" role="group" aria-label="Filtres"></div>
-        <p id="places-count" class="muted count"></p>
+        <div class="tabs" role="tablist">
+          <button id="tab-find" class="tab is-on" type="button" role="tab" aria-selected="true" aria-controls="view-find">
+            ☀︎ Me proposer
+          </button>
+          <button id="tab-list" class="tab" type="button" role="tab" aria-selected="false" aria-controls="view-list">
+            Tous les lieux
+          </button>
+        </div>
       </div>
-      <ul id="places-list" class="places-list"></ul>
-      <p class="credit">Lieux © contributeurs OpenStreetMap</p>
+
+      <section id="view-find" class="view view-find" role="tabpanel" aria-labelledby="tab-find">
+        <p class="field-label">Envie de…</p>
+        <div id="drinks" class="drinks" role="radiogroup" aria-label="Boisson"></div>
+        <p class="field-label">Quand ? <span id="find-day" class="field-hint"></span></p>
+        <div class="time-row">
+          <label class="time-field">
+            <span>De</span>
+            <input id="find-from" type="time" step="900" />
+          </label>
+          <label class="time-field">
+            <span>à</span>
+            <input id="find-to" type="time" step="900" />
+          </label>
+        </div>
+        <p id="find-summary" class="find-summary" aria-live="polite"></p>
+        <ol id="find-results" class="results"></ol>
+      </section>
+
+      <section id="view-list" class="view view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+        <div class="list-head">
+          <input
+            id="search"
+            type="search"
+            placeholder="Rechercher un lieu, une rue…"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <div id="chips" class="chips" role="group" aria-label="Filtres"></div>
+          <p id="places-count" class="muted count"></p>
+        </div>
+        <ul id="places-list" class="places-list"></ul>
+      </section>
+      <p class="credit">Lieux © contributeurs OpenStreetMap · Bâtiments et relief © IGN</p>
     </aside>
 
     <section class="panel" aria-label="Heure">

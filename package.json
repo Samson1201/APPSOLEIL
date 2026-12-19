@@ -7,7 +7,8 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "places": "node scripts/fetch-places.mjs"
+    "places": "node scripts/fetch-places.mjs",
+    "sun-data": "node scripts/fetch-sun-data.mjs"
   },
   "dependencies": {
     "mapbox-gl": "^3.9.0",

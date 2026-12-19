@@ -68,6 +68,17 @@ function terraceOf(tags) {
   return null; // inconnu
 }
 
+// Indices sur ce qu'on peut boire (rares dans OSM, mais utiles quand ils existent)
+function drinkHints(t) {
+  const out = new Set((t.cuisine ?? '').split(';').map((c) => c.trim()).filter(Boolean));
+  for (const [k, v] of Object.entries(t)) {
+    if (k.startsWith('drink:') && v !== 'no') out.add(k.slice(6)); // drink:beer=yes → beer
+  }
+  if (t.brewery || t.microbrewery === 'yes') out.add('beer');
+  if (t.cocktails === 'yes') out.add('cocktail');
+  return [...out];
+}
+
 const data = await fetchOverpass();
 const places = data.elements
   .filter((e) => e.tags?.name)
@@ -87,6 +98,7 @@ const places = data.elements
       terrace: terraceOf(t),
       ...(address && { address }),
       ...(t.opening_hours && { hours: t.opening_hours }),
+      ...(drinkHints(t).length && { hints: drinkHints(t) }),
       ...((t.website || t['contact:website']) && { website: t.website || t['contact:website'] }),
     };
   })

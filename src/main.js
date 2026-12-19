@@ -52,6 +52,8 @@ const map = new mapboxgl.Map({
 // ---------- Temps ----------
 let sunrise; // Date
 let sunset; // Date
+let places = null; // liste des lieux + ensoleillement (initPlaces)
+let styleReady = false;
 
 const fmtTime = (d) =>
   d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
@@ -81,6 +83,7 @@ function updateDay(keepRatio = true) {
   if (ratio !== null) els.slider.value = String(Math.round(ratio * minutes));
   els.sunrise.textContent = `☀︎↑ ${fmtTime(sunrise)}`;
   els.sunset.textContent = `${fmtTime(sunset)} ☀︎↓`;
+  places?.setDay(sunrise, sunset);
 }
 
 function setSliderTo(date) {
@@ -103,18 +106,29 @@ function applySun() {
   // Mapbox : angle polaire, 0° = zénith, 90° = horizon.
   const polar = Math.min(89, Math.max(0, 90 - altitude));
 
+  // Soleil caché derrière les montagnes ? (ligne d'horizon IGN, une fois chargée)
+  const horizon = places?.horizonAt(azimuth);
+  const behindRelief = horizon != null && altitude > 0 && altitude <= horizon;
+
   // 0 au ras de l'horizon → 1 quand le soleil est haut (~35°)
   const h = Math.min(1, Math.max(0, altitude / 35));
   const sunColor = mix([255, 150, 80], [255, 250, 240], h);
-  const ambientColor = mix([255, 205, 170], [220, 232, 255], h);
+  const ambientColor = behindRelief ? [200, 212, 235] : mix([255, 205, 170], [220, 232, 255], h);
 
+  els.time.textContent = fmtTime(date);
+  els.sunInfo.textContent = behindRelief
+    ? `derrière le relief · élév. ${altitude.toFixed(0)}°`
+    : `élév. ${Math.max(0, altitude).toFixed(0)}° · azim. ${azimuth.toFixed(0)}°`;
+  places?.setTime(date);
+
+  if (!styleReady) return;
   map.setLights([
     {
       id: 'ambient',
       type: 'ambient',
       properties: {
         color: rgb(ambientColor),
-        intensity: 0.35 + 0.25 * h,
+        intensity: behindRelief ? 0.55 : 0.35 + 0.25 * h,
       },
     },
     {
@@ -123,15 +137,12 @@ function applySun() {
       properties: {
         direction: [azimuth, polar],
         color: rgb(sunColor),
-        intensity: 0.45 + 0.4 * h,
+        intensity: behindRelief ? 0.08 : 0.45 + 0.4 * h,
         'cast-shadows': true,
         'shadow-intensity': 1,
       },
     },
   ]);
-
-  els.time.textContent = fmtTime(date);
-  els.sunInfo.textContent = `élév. ${Math.max(0, altitude).toFixed(0)}° · azim. ${azimuth.toFixed(0)}°`;
 }
 
 // ---------- Lecture automatique ----------
@@ -193,7 +204,17 @@ els.play.addEventListener('click', () => (playing ? stop() : play()));
 
 // ---------- Carte ----------
 goToNow();
-initPlaces(map);
+places = initPlaces(map, {
+  onReady: applySun,
+  // clic sur une proposition : le slider se cale sur le premier moment au soleil
+  onPickTime: (date) => {
+    stop();
+    setSliderTo(date);
+    applySun();
+  },
+});
+places.setDay(sunrise, sunset);
+applySun();
 
 map.on('style.load', () => {
   map.addSource('mapbox-dem', {
@@ -203,6 +224,7 @@ map.on('style.load', () => {
     maxzoom: 14,
   });
   map.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
+  styleReady = true;
   applySun();
 });
 
